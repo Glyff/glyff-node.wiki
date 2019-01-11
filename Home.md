@@ -5,6 +5,6 @@ Main entry points:
 * Developer/Management API
 * Managing Accounts
 * Command Line Options
-* JavaScript Console
+* [[JavaScript Console]]
 * Developers' Guide
 * Whisper v6
