@@ -1,5 +1,5 @@
 ### Install and build
-[[Installing Glyff]]
+[Installing Glyff](https://github.com/Glyff/glyff-node/wiki/Building-Glyff)
 
 ### Usage
 [[Managing Accounts]]
