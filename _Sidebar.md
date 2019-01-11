@@ -13,7 +13,7 @@
 
 [[JavaScript Console]]
 
-[[Management API]]
+[[Management API]](https://github.com/glyff/glyff-node/wiki/Management-APIs)
 
 [[JSON-RPC server]]
 
