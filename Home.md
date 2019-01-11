@@ -1,4 +1,4 @@
-This is the Wiki for the official Glyff golang implementation. Document is a work in progress.
+This is the Wiki for the official Glyff golang implementation. Work in progress.
 
 Main entry points:
 * [[Installation Instructions|Building glyff]]
