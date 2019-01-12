@@ -2,7 +2,7 @@
 Follow the appropriate link below to find installation instructions for your platform.
 
 * Installation Instructions for Linux/Unix
-** Ubuntu
+** [[Installation-instructions-for-Ubuntu|Ubuntu]]
 
 * Installation Instructions for Mac OS X (Coming soon)
 * Installation Instructions for Windows  (Coming soon)
