@@ -19,8 +19,6 @@ true
 true
 ```
 
-Note that mining for real ether only makes sense if you are in sync with the network (since you mine on top of the consensus block). Therefore the blockchain downloader/synchroniser will delay mining until syncing is complete, and after that mining automatically starts unless you cancel your intention with `miner.stop()`.
-
 In order to earn glyff you must have your **coinbase** address set. This coinbase defaults to your [primary account](https://github.com/glyff/glyff-node/wiki/Managing-your-accounts). If you don't have a coinbase address, then `glyff --mine` will not start up.
 
 You can set your coinbase on the command line:
