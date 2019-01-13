@@ -45,6 +45,7 @@ will give all enabled modules including the version number:
       "shh":"1.0",
       "txpool":"1.0",
       "web3":"1.0",
+      "zsl":"1.0",
         
    }
 }
