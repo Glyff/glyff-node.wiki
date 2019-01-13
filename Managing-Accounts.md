@@ -256,14 +256,14 @@ $ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_accounts","params":[],"id"
 If you want to use an account non-interactively, you need to unlock it. You can do this on
 the command line with the `--unlock` option which takes a comma separated list of accounts
 (in hex or index) as argument so you can unlock the accounts programmatically for one
-session. This is useful if you want to use your account from Dapps via RPC. `--unlock `
+session. This is useful if you want to use your account from D-apps via RPC. `--unlock `
 will unlock the first account. This is useful when you created your account
 programmatically, you do not need to know the actual account to unlock it.
 
 Create account and start node with account unlocked:
 ```
 glyff account new --password <(echo this is not secret!) 
-glyff --password <(echo this is not secret!) --unlock primary --rpccorsdomain localhost --verbosity 6 2>> geth.log 
+glyff --password <(echo this is not secret!) --unlock primary --rpccorsdomain localhost --verbosity 6 2>> glyff.log 
 ```
 
 Instead of the account address, you can use integer indexes which refers to the address
@@ -292,7 +292,7 @@ is logged, so you may compromise your account. You have been warned.
 
 To check your the coinbase account balance:
 ```
-> web3.fromWei(eth.getBalance(eth.coinbase), "ether")
+> web3.fromWei(eth.getBalance(eth.coinbase), "glyff")
 6.5
 ```
 
@@ -302,7 +302,7 @@ function checkAllBalances() {
     var totalBal = 0;
     for (var acctNum in eth.accounts) {
         var acct = eth.accounts[acctNum];
-        var acctBal = web3.fromWei(eth.getBalance(acct), "ether");
+        var acctBal = web3.fromWei(eth.getBalance(acct), "glyff");
         totalBal += parseFloat(acctBal);
         console.log("  eth.accounts[" + acctNum + "]: \t" + acct + " \tbalance: " + acctBal + " ether");
     }
