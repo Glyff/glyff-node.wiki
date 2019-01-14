@@ -7,4 +7,3 @@ Main entry points:
 * Command Line Options
 * [[JavaScript Console]]
 * Developers' Guide
-* Whisper v6
