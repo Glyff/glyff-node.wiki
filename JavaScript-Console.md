@@ -24,7 +24,7 @@ Note that by default the glyff node doesn't start the http and websocket service
 
 If you need log information, start with:
 
-`$ glyff --verbosity 5 console 2>> /tmp/eth.log`
+`$ glyff --verbosity 5 console 2>> /tmp/glyff.log`
 
 Otherwise mute your logs, so that it does not pollute your console:
 
@@ -46,8 +46,8 @@ This prints the current block number of a running glyff instance.
 
 Or execute a local script with more complex statements on a remote node over http:
 ```
-$ glyff --exec 'loadScript("/tmp/checkbalances.js")' attach http://123.123.123.123:8545
-$ glyff --jspath "/tmp" --exec 'loadScript("checkbalances.js")' attach http://123.123.123.123:8545
+$ glyff --exec 'loadScript("/tmp/checkbalances.js")' attach http://1.2.3.4:8545
+$ glyff --jspath "/tmp" --exec 'loadScript("checkbalances.js")' attach http://1.2.3.4:8545
 ```
 Use the --jspath <path/to/my/js/root> to set a libdir for your js scripts. Parameters to loadScript() with no absolute path will be understood relative to this directory.
 
