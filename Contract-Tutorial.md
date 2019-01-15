@@ -257,7 +257,7 @@ Now let’s set up the contract, just like we did in the previous section. Chang
         }
     })
 
-Paste the text on your glyff window. Wait up to thirty seconds and you'll see a message like this:
+Paste the text on your glyff console. Wait up to thirty seconds and you'll see a message like this:
 
     Contract mined! address: 0xdaa24d02bad7e9d6a80106db164bad9399a0423e 
 
@@ -268,41 +268,41 @@ If everything worked correctly, you should be able to check your own balance wit
 
     token.tokenBalanceOf(eth.accounts[0]) + " tokens"
 
-It should have all the 10 000 tokens that were created once the contract was published. Since there is not any other defined way for new coins to be issued, these are all that will ever exist. 
+It should have all the 10 000 tokens that were created once the contract was published. Since there is not any other defined way for new tokens to be issued, these are all that will ever exist. 
 
-You can set up a **Watcher** to react whenever anyone sends a coin using your contract. Here's how you do it:
+You can set up a **Watcher** to react whenever anyone sends a token using your contract. Here's how you do it:
 
-    var event = token.CoinTransfer({}, '', function(error, result){
+    var event = token.TokenTransfer({}, '', function(error, result){
       if (!error)
-        console.log("Coin transfer: " + result.args.amount + " tokens were sent. Balances now are as following: \n Sender:\t" + result.args.sender + " \t" + token.coinBalanceOf.call(result.args.sender) + " tokens \n Receiver:\t" + result.args.receiver + " \t" + token.coinBalanceOf.call(result.args.receiver) + " tokens" )
+        console.log("Token transfer: " + result.args.amount + " tokens were sent. Balances now are as following: \n Sender:\t" + result.args.sender + " \t" + token.tokenBalanceOf.call(result.args.sender) + " tokens \n Receiver:\t" + result.args.receiver + " \t" + token.tokenBalanceOf.call(result.args.receiver) + " tokens" )
     });
 
-### Sending coins
+### Sending tokens
 
 Now of course those tokens aren't very useful if you hoard them all, so in order to send them to someone else, use this command:
 
-    token.sendCoin.sendTransaction(eth.accounts[1], 1000, {from: eth.accounts[0]})
+    token.sendToken.sendTransaction(eth.accounts[1], 1000, {from: eth.accounts[0]})
 
 If a friend has registered a name on the registrar you can send it without knowing their address, doing this:
 
-    token.sendCoin.sendTransaction(registrar.addr("Alice"), 2000, {from: eth.accounts[0]})
+    token.sendToken.sendTransaction(registrar.addr("Alice"), 2000, {from: eth.accounts[0]})
 
 
-Note that our first function **coinBalanceOf** was simply called directly on the contract instance and returned a value. This was possible since this was a simple read operation that incurs no state change and which executes locally and synchronously. Our second function **sendCoin** needs a **.sendTransaction()** call. Since this function is meant to change the state (write operation), it is sent as a transaction to the network to be picked up by miners and included in the canonical blockchain. As a result the consensus state of all participant nodes will adequately reflect the state changes resulting from executing the transaction. Sender address needs to be sent as part of the transaction to fund the fuel needed to run the transaction. Now, wait a minute and check both accounts balances:
+Note that our first function **tokenBalanceOf** was simply called directly on the contract instance and returned a value. This was possible since this was a simple read operation that incurs no state change and which executes locally and synchronously. Our second function **sendToken** needs a **.sendTransaction()** call. Since this function is meant to change the state (write operation), it is sent as a transaction to the network to be picked up by miners and included in the canonical blockchain. As a result the consensus state of all participant nodes will adequately reflect the state changes resulting from executing the transaction. Sender address needs to be sent as part of the transaction to fund the fuel needed to run the transaction. Now, wait a minute and check both accounts balances:
 
-    token.coinBalanceOf.call(eth.accounts[0])/100 + "% of all tokens"
-    token.coinBalanceOf.call(eth.accounts[1])/100 + "% of all tokens"
-    token.coinBalanceOf.call(registrar.addr("Alice"))/100 + "% of all tokens"
+    token.tokenBalanceOf.call(eth.accounts[0])/100 + "% of all tokens"
+    token.tokenBalanceOf.call(eth.accounts[1])/100 + "% of all tokens"
+    token.tokenBalanceOf.call(registrar.addr("Alice"))/100 + "% of all tokens"
 
 
 ### Improvement suggestions
 
-Right now this cryptocurrency is quite limited as there will only ever be 10,000 coins and all are controlled by the coin creator, but you can change that. You could for example reward ethereum miners, by creating a transaction that will reward who found the current block:
+Right now this mini-cryptocurrency is quite limited as there will only ever be 10,000 token and all are controlled by the token creator, but you can change that. You could for example reward glyff miners, by creating a transaction that will reward who found the current block:
 
     mapping (uint => address) miningReward;
     function claimMiningReward() {
       if (miningReward[block.number] == 0) {
-        coinBalanceOf[block.coinbase] += 1;
+        tokenBalanceOf[block.coinbase] += 1;
         miningReward[block.number] = block.coinbase;
       }
     }
@@ -310,13 +310,13 @@ Right now this cryptocurrency is quite limited as there will only ever be 10,000
 You could modify this to anything else: maybe reward someone who finds a solution for a new puzzle, wins a game of chess, install a solar panel—as long as that can be somehow translated to a contract. Or maybe you want to create a central bank for your personal country, so you can keep track of hours worked, favours owed or control of property. In that case you might want to add a function to allow the bank to remotely freeze funds and destroy tokens if needed. 
 
 
-### Register a name for your coin
+### Register a name for your token
 
 The commands mentioned only work because you have token javascript object instantiated on your local machine. If you send tokens to someone they won't be able to move them forward because they don't have the same object and wont know where to look for your contract or call its functions. In fact if you restart your console these objects will be deleted and the contracts you've been working on will be lost forever. So how do you instantiate the contract on a clean machine? 
 
 There are two ways. Let's start with the quick and dirty, providing your friends with a reference to your contract’s ABI:
 
-    token = eth.contract([{constant:false,inputs:[{name:'receiver',type:'address'},{name:'amount',type:'uint256'}],name:'sendCoin',outputs:[{name:'sufficient',type:'bool'}],type:'function'},{constant:true,inputs:[{name:'',type:'address'}],name:'coinBalanceOf',outputs:[{name:'',type:'uint256'}],type:'function'},{inputs:[{name:'supply',type:'uint256'}],type:'constructor'},{anonymous:false,inputs:[{indexed:false,name:'sender',type:'address'},{indexed:false,name:'receiver',type:'address'},{indexed:false,name:'amount',type:'uint256'}],name:'CoinTransfer',type:'event'}]).at('0x4a4ce7844735c4b6fc66392b200ab6fe007cfca8')
+    token = eth.contract([{constant:false,inputs:[{name:'receiver',type:'address'},{name:'amount',type:'uint256'}],name:'sendToken',outputs:[{name:'sufficient',type:'bool'}],type:'function'},{constant:true,inputs:[{name:'',type:'address'}],name:'tokenBalanceOf',outputs:[{name:'',type:'uint256'}],type:'function'},{inputs:[{name:'supply',type:'uint256'}],type:'constructor'},{anonymous:false,inputs:[{indexed:false,name:'sender',type:'address'},{indexed:false,name:'receiver',type:'address'},{indexed:false,name:'amount',type:'uint256'}],name:'TokenTransfer',type:'event'}]).at('0x4a4ce7844735c4b6fc66392b200ab6fe007cfca8')
 
 Just replace the address at the end for your own token address, then anyone that uses this snippet will immediately be able to use your contract. Of course this will work only for this specific contract so let's analyze step by step and see how to improve this code so you'll be able to use it anywhere.
 
@@ -327,7 +327,7 @@ Names have to use only alphanumeric characters and, cannot contain blank spaces.
 
 First, if you register a name, then you won't need the hardcoded address in the end. Select a nice coin name and try to reserve it for yourself. First, select your name:
 
-    var tokenName = "MyFirstCoin"
+    var tokenName = "MyFirstToken"
 
 Then, check the availability of your name:
 
@@ -350,22 +350,22 @@ _You can replace **token.address** for **eth.accounts[0]** if you want to use it
 
 Wait a little bit for that transaction to be picked up too and test it:
 
-    registrar.addr("MyFirstCoin")
+    registrar.addr("MyFirstToken")
 
 You can send a transaction to anyone or any contract by name instead of account simply by typing 
 
-    eth.sendTransaction({from: eth.accounts[0], to: registrar.addr("MyFirstCoin"), value: web3.toWei(1, "ether")})
+    eth.sendTransaction({from: eth.accounts[0], to: registrar.addr("MyFirstToken"), value: web3.toWei(1, "ether")})
 
 **Tip: don't mix registrar.addr for registrar.owner. The first is to which address that name is pointed at: anyone can point a name to anywhere else, just like anyone can forward a link to google.com, but only the owner of the name can change and update the link. You can set both to be the same address.**
 
 This should now return your token address, meaning that now the previous code to instantiate could use a name instead of an address.
 
-    token = eth.contract([{constant:false,inputs:[{name:'receiver',type:'address'},{name:'amount',type:'uint256'}],name:'sendCoin',outputs:[{name:'sufficient',type:'bool'}],type:'function'},{constant:true,inputs:[{name:'',type:'address'}],name:'coinBalanceOf',outputs:[{name:'',type:'uint256'}],type:'function'},{inputs:[{name:'supply',type:'uint256'}],type:'constructor'},{anonymous:false,inputs:[{indexed:false,name:'sender',type:'address'},{indexed:false,name:'receiver',type:'address'},{indexed:false,name:'amount',type:'uint256'}],name:'CoinTransfer',type:'event'}]).at(registrar.addr("MyFirstCoin"))
+    token = eth.contract([{constant:false,inputs:[{name:'receiver',type:'address'},{name:'amount',type:'uint256'}],name:'sendCoin',outputs:[{name:'sufficient',type:'bool'}],type:'function'},{constant:true,inputs:[{name:'',type:'address'}],name:'tokenBalanceOf',outputs:[{name:'',type:'uint256'}],type:'function'},{inputs:[{name:'supply',type:'uint256'}],type:'constructor'},{anonymous:false,inputs:[{indexed:false,name:'sender',type:'address'},{indexed:false,name:'receiver',type:'address'},{indexed:false,name:'amount',type:'uint256'}],name:'CoinTransfer',type:'event'}]).at(registrar.addr("MyFirstToken"))
 
-This also means that the owner of the coin can update the coin by pointing the registrar to the new contract. This would, of course, require the coin holders trust the owner set at  registrar.owner("MyFirstCoin")
+This also means that the owner of the coin can update the coin by pointing the registrar to the new contract. This would, of course, require the coin holders trust the owner set at  registrar.owner("MyFirstToken")
 
 ### Learn More 
 
-* [Meta coin standard](https://github.com/ethereum/wiki/wiki/Standardized_Contract_APIs) is a proposed standardization of function names for coin and token contracts, to allow them to be automatically added to other ethereum contract that utilizes trading, like exchanges or escrow.
+* [Meta token standard](https://github.com/ethereum/wiki/wiki/Standardized_Contract_APIs) is a proposed standardization of function names for token contracts, to allow them to be automatically added to other glyff contracts that utilizes trading, like exchanges or escrow.
 
-* [Formal proofing](https://github.com/ethereum/wiki/wiki/Ethereum-Natural-Specification-Format#documentation-output) is a way where the contract developer will be able to assert some invariant qualities of the contract, like the total cap of the coin. *Not yet implemented*.
+* [Atum token standard](https://github.com/ethereum/wiki/wiki/Atum_token_standard) is a proposed standardization of function names for privacy-enabled token contract.
