@@ -4,7 +4,7 @@
 
 Install [Go](https://golang.org/) version 1.10.
 
-Building requirements for `glyff` are Go and C compilers, openssl, libgmp3-dev, libprocps4 and boost:
+Building requirements for `glyff` are Go and C++ compilers, openssl, libgmp3-dev, libprocps4 and boost:
 
 ```shell
 sudo apt-get install build-essential cmake git libgmp3-dev libprocps4-dev \
