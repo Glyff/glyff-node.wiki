@@ -278,16 +278,11 @@ Now of course those tokens aren't very useful if you hoard them all, so in order
 
     token.sendToken.sendTransaction(eth.accounts[1], 1000, {from: eth.accounts[0]})
 
-If a friend has registered a name on the registrar you can send it without knowing their address, doing this:
-
-    token.sendToken.sendTransaction(registrar.addr("Alice"), 2000, {from: eth.accounts[0]})
-
 
 Note that our first function **tokenBalanceOf** was simply called directly on the contract instance and returned a value. This was possible since this was a simple read operation that incurs no state change and which executes locally and synchronously. Our second function **sendToken** needs a **.sendTransaction()** call. Since this function is meant to change the state (write operation), it is sent as a transaction to the network to be picked up by miners and included in the canonical blockchain. As a result the consensus state of all participant nodes will adequately reflect the state changes resulting from executing the transaction. Sender address needs to be sent as part of the transaction to fund the fuel needed to run the transaction. Now, wait a minute and check both accounts balances:
 
     token.tokenBalanceOf.call(eth.accounts[0])/100 + "% of all tokens"
     token.tokenBalanceOf.call(eth.accounts[1])/100 + "% of all tokens"
-    token.tokenBalanceOf.call(registrar.addr("Alice"))/100 + "% of all tokens"
 
 
 ### Atum token standard
