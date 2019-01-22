@@ -192,9 +192,6 @@ Glyff token provides the benefits of decentralization :
 - Code guarantees that no tokens will ever be created other than declared in code. 
 - Users have control of their funds (no risk of massive funds losses due to server hack or failures). 
 
-Glyff offers a standard token specification, capable of transparent transactions and the privacy-enabled Atum specification, which enables privacy-preserving transfers. Our tutorial will guide you over the differences and features of the standards.
-
-
 
 ### Standard token 
 
@@ -294,7 +291,7 @@ Note that our first function **tokenBalanceOf** was simply called directly on th
 
 
 ### Atum token standard
-Atum token (ATU) is our "privacy-enabled" token standard. You can deploy your own token or use ATU credited to you during the pre-sale/ICO. ATU is compatible with [glyff-wallet](https"//github.com/glyff/glyff-wallet).
+Atum token (ATU) is the default "privacy-enabled" token standard. You can deploy your own token or use ATU credited to you during the pre-sale/ICO. ATU is compatible with [glyff-wallet](https"//github.com/glyff/glyff-wallet).
 
 ### Learn More 
 
