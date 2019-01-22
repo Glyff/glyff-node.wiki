@@ -284,9 +284,13 @@ Note that our first function **tokenBalanceOf** was simply called directly on th
     token.tokenBalanceOf.call(eth.accounts[0])/100 + "% of all tokens"
     token.tokenBalanceOf.call(eth.accounts[1])/100 + "% of all tokens"
 
+This example shown you how to create a token and execute transactions between parties, however all amounts and identities of the parties involved will be exposed publicly on the blockchain as part of how the Standard token works. So, how do we conduct private token transfers ?  
 
 ### Atum token standard
-Atum token (ATU) is the default "privacy-enabled" token standard. You can deploy your own token or use ATU credited to you during the pre-sale/ICO. ATU is compatible with [glyff-wallet](https"//github.com/glyff/glyff-wallet).
+
+Atum token (ATU) is the default private token standard. To test-out privacy features, you can deploy your own token  ATU is compatible with [glyff-wallet](https"//github.com/glyff/glyff-wallet).
+
+_(In future releases you will be able to use the ATU credited to you during the pre-sale/ICO.)_
 
 ### Learn More 
 
