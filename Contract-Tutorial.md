@@ -6,9 +6,6 @@ Glyff features smart contracts : autonomous programs that live on the blockchain
 
 Because of their nature, smart contracts cannot handle confidential data. Glyff aims to change this status-quo by providing affordable and scalable privacy technology, however, we are still in early stages of development and this feature will be present only in future releases.
 
-### Atum token specification
-Atum token (ATU) is our "privacy-enabled" token specification. You can deploy your own token or use ATU credited to you during the pre-sale/ICO. ATU is compatible with our [glyff-wallet](https"//github.com/glyff/glyff-wallet).
-
 
 ## Your first citizen: the greeter
 
@@ -195,7 +192,8 @@ Glyff token provides the benefits of decentralization :
 - Code guarantees that no tokens will ever be created other than declared in code. 
 - Users have control of their funds (no risk of massive funds losses due to server hack or failures). 
 
-Glyff offers a standard token specification, capable of transparent transactions and the privacy-enabled Atum specification, which enables privacy-preserving transfers. Our tutorial will guide you over the differences and features of the standard.
+Glyff offers a standard token specification, capable of transparent transactions and the privacy-enabled Atum specification, which enables privacy-preserving transfers. Our tutorial will guide you over the differences and features of the standards.
+
 
 
 ### Standard token 
@@ -363,6 +361,10 @@ This should now return your token address, meaning that now the previous code to
     token = eth.contract([{constant:false,inputs:[{name:'receiver',type:'address'},{name:'amount',type:'uint256'}],name:'sendCoin',outputs:[{name:'sufficient',type:'bool'}],type:'function'},{constant:true,inputs:[{name:'',type:'address'}],name:'tokenBalanceOf',outputs:[{name:'',type:'uint256'}],type:'function'},{inputs:[{name:'supply',type:'uint256'}],type:'constructor'},{anonymous:false,inputs:[{indexed:false,name:'sender',type:'address'},{indexed:false,name:'receiver',type:'address'},{indexed:false,name:'amount',type:'uint256'}],name:'CoinTransfer',type:'event'}]).at(registrar.addr("MyFirstToken"))
 
 This also means that the owner of the coin can update the coin by pointing the registrar to the new contract. This would, of course, require the coin holders trust the owner set at  registrar.owner("MyFirstToken")
+
+
+### Atum token specification
+Atum token (ATU) is our "privacy-enabled" token specification. You can deploy your own token or use ATU credited to you during the pre-sale/ICO. ATU is compatible with [glyff-wallet](https"//github.com/glyff/glyff-wallet).
 
 ### Learn More 
 
