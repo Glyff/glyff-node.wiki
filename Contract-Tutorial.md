@@ -363,8 +363,8 @@ This should now return your token address, meaning that now the previous code to
 This also means that the owner of the coin can update the coin by pointing the registrar to the new contract. This would, of course, require the coin holders trust the owner set at  registrar.owner("MyFirstToken")
 
 
-### Atum token specification
-Atum token (ATU) is our "privacy-enabled" token specification. You can deploy your own token or use ATU credited to you during the pre-sale/ICO. ATU is compatible with [glyff-wallet](https"//github.com/glyff/glyff-wallet).
+### Atum token standard
+Atum token (ATU) is our "privacy-enabled" token standard. You can deploy your own token or use ATU credited to you during the pre-sale/ICO. ATU is compatible with [glyff-wallet](https"//github.com/glyff/glyff-wallet).
 
 ### Learn More 
 
